@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Live Pages ✨ — Everything BenCraft-IO has made, in one place</title>
+<meta name="description" content="Live Pages by BenCraft-IO: every live page, creative piece, greeting creator, portfolio, study system, game and AI project — with live links, repos, descriptions, tech and status.">
+<meta name="theme-color" content="#050816">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#050816; --ink:#eef2ff; --muted:rgba(220,228,255,.72);
+    --leaf:#7dffb0; --violet:#b79cff; --gold:#ffd98a; --pink:#ff8fbf; --sky:#9fd8ff;
+    --card:rgba(16,20,46,.66); --line:rgba(160,175,255,.22); --radius:22px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{min-height:100vh;color:var(--ink);overflow-x:hidden;-webkit-tap-highlight-color:transparent;
+    font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Bengali",sans-serif;
+    background:
+      radial-gradient(900px 560px at 88% -5%,rgba(255,143,191,.16),transparent 60%),
+      radial-gradient(1000px 640px at 8% 0%,rgba(125,255,176,.13),transparent 58%),
+      radial-gradient(1200px 760px at 50% -10%,#18204d 0%,#0a0f2b 48%,#03040d 100%)}
+  #bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(120% 90% at 50% 18%,transparent 55%,rgba(0,0,0,.52) 100%)}
+  .wrap{position:relative;z-index:2;max-width:1120px;margin:0 auto;
+    padding:calc(34px + env(safe-area-inset-top)) 18px calc(38px + env(safe-area-inset-bottom))}
+  header{text-align:center;padding:18px 4px 8px}
+  .spark{font-size:52px;line-height:1;display:inline-block;filter:drop-shadow(0 0 24px rgba(183,156,255,.65));
+    animation:float 5s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-7px) rotate(4deg)}}
+  h1{font-size:clamp(38px,9vw,68px);letter-spacing:.02em;line-height:1.06;margin-top:10px;
+    background:linear-gradient(95deg,#fff 8%,var(--sky) 34%,var(--violet) 58%,var(--pink) 82%,var(--gold));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+    filter:drop-shadow(0 2px 20px rgba(140,160,255,.28))}
+  .tag{margin:13px auto 0;max-width:640px;color:var(--muted);font-style:italic;
+    font-size:clamp(14.5px,3.6vw,17.5px);line-height:1.65}
+  .brand{margin-top:16px;font-size:12.5px;font-weight:750;letter-spacing:.38em;text-transform:uppercase;color:var(--sky)}
+  .brand a{color:inherit;text-decoration:none}.brand a:hover{text-decoration:underline;text-underline-offset:4px}
+  .hero-cta{margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .pill{display:inline-flex;align-items:center;gap:7px;padding:10px 17px;border-radius:999px;font-size:13.5px;
+    font-weight:700;text-decoration:none;color:var(--ink);border:1px solid var(--line);
+    background:rgba(14,18,44,.58);backdrop-filter:blur(8px);transition:transform .18s,border-color .18s}
+  .pill:hover,.pill:focus-visible{transform:translateY(-2px);border-color:rgba(180,200,255,.65)}
+  .pill.primary{background:linear-gradient(120deg,#5b7cff,var(--violet),var(--pink));color:#0a0620;border-color:transparent}
+  .stats{margin:26px auto 0;max-width:720px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .stat{padding:10px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(12,16,40,.55);backdrop-filter:blur(8px);
+    font-size:13px;color:var(--muted)} .stat b{color:var(--ink);font-size:16px}
+  .search{margin:28px auto 0;max-width:560px;position:relative}
+  .search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--sky);opacity:.9;pointer-events:none}
+  .search input{width:100%;padding:14px 44px 14px 46px;border-radius:999px;font-size:16px;color:var(--ink);
+    background:rgba(10,14,38,.78);border:1px solid var(--line);backdrop-filter:blur(10px);outline:none;
+    transition:border-color .18s,box-shadow .18s}
+  .search input::placeholder{color:rgba(220,228,255,.45)}
+  .search input:focus{border-color:rgba(180,200,255,.7);box-shadow:0 0 0 4px rgba(140,160,255,.16)}
+  .search button{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;
+    border:0;cursor:pointer;display:none;background:rgba(160,175,255,.18);color:var(--ink);font-size:16px}
+  .search.has-text button{display:block}
+  .filters{margin:16px auto 4px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;max-width:760px}
+  .chip{padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:rgba(14,18,44,.55);
+    color:var(--muted);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;transition:all .16s}
+  .chip:hover{color:var(--ink);border-color:rgba(180,200,255,.6)}
+  .chip[aria-pressed="true"]{background:linear-gradient(120deg,#5b7cff,var(--violet));color:#fff;border-color:transparent;
+    box-shadow:0 8px 22px -8px var(--violet)}
+  .count{text-align:center;margin-top:11px;font-size:13px;color:var(--muted);min-height:18px}
+  section{margin-top:36px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px;padding:0 2px}
+  .sec-head h2{font-size:clamp(20px,5vw,27px)}
+  .sec-head .rule{flex:1;height:1px;background:linear-gradient(90deg,rgba(170,190,255,.5),transparent)}
+  .sec-head .n{font-size:12px;font-weight:750;letter-spacing:.16em;color:var(--sky);text-transform:uppercase;white-space:nowrap}
+  .grid{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
+  .card{--accent:#9fd8ff;position:relative;display:flex;flex-direction:column;border:1px solid var(--line);
+    border-radius:var(--radius);padding:24px 22px 20px;overflow:hidden;backdrop-filter:blur(10px);
+    background:linear-gradient(165deg,rgba(28,34,78,.68),rgba(6,8,28,.88));
+    transition:transform .2s,border-color .2s,box-shadow .2s;animation:rise .55s ease both}
+  .card::before{content:"";position:absolute;inset:0 0 auto;height:3px;
+    background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.9}
+  .card::after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-82px;top:-82px;
+    background:radial-gradient(circle,var(--accent) 0%,transparent 68%);opacity:.16;pointer-events:none}
+  .card:hover,.card:focus-within{transform:translateY(-4px);border-color:rgba(200,215,255,.55);
+    box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 30px rgba(120,150,255,.15)}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .orb{width:62px;height:62px;border-radius:20px;display:grid;place-items:center;font-size:32px;
+    background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.3),rgba(255,255,255,.04) 60%),
+               linear-gradient(150deg,rgba(255,255,255,.1),rgba(0,0,0,.18));
+    border:1px solid rgba(255,255,255,.17);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 24px rgba(0,0,0,.35),0 0 24px -6px var(--accent)}
+  .card h3{font-size:20px;margin:16px 0 8px;line-height:1.28}
+  .card p{font-size:14.5px;line-height:1.63;color:var(--muted)}
+  .card p em{color:rgba(238,242,255,.94)}
+  .meta{margin-top:14px;font-size:12.8px;line-height:1.75;color:var(--muted);flex:1}
+  .meta b{color:var(--ink);font-weight:750}
+  .status{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--accent)}
+  .status i{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
+  .tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:4px 10px;border-radius:999px;color:var(--accent);
+    border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);background:rgba(0,0,0,.24)}
+  .actions{margin-top:18px;display:flex;gap:10px}
+  .btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 10px;border-radius:14px;
+    font-size:14.5px;font-weight:800;text-decoration:none;transition:transform .16s,filter .16s,background .16s,border-color .16s}
+  .btn:active{transform:scale(.97)}
+  .btn.live{background:linear-gradient(120deg,#5b7cff,var(--accent));color:#050816;box-shadow:0 8px 22px -8px var(--accent)}
+  .btn.live:hover,.btn.live:focus-visible{filter:brightness(1.14)}
+  .btn.repo{color:var(--ink);border:1px solid var(--line);background:rgba(255,255,255,.045)}
+  .btn.repo:hover,.btn.repo:focus-visible{border-color:rgba(200,215,255,.6);background:rgba(160,175,255,.11)}
+  .hidden{display:none!important}
+  .empty{text-align:center;padding:38px 16px;color:var(--muted);font-size:15px;line-height:1.7}
+  .empty .big{font-size:36px;display:block;margin-bottom:8px}
+  footer{margin-top:54px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.9}
+  footer .limitless{font-size:13px;font-weight:850;letter-spacing:.5em;text-indent:.5em;text-transform:uppercase;color:var(--sky)}
+  footer a{color:var(--sky);text-decoration:none}footer a:hover{text-decoration:underline;text-underline-offset:3px}
+  :focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header>
+    <span class="spark" aria-hidden="true">✨</span>
+    <h1>Live Pages</h1>
+    <p class="tag">everything BenCraft-IO has made, gathered in one place —
+       gardens, galaxies, greeting cards, portfolios, study systems, a game and an AI companion 🌿🌌💌</p>
+    <p class="brand"><a href="https://github.com/BenCraft-IO">BenCraft-IO</a></p>
+    <nav class="hero-cta" aria-label="Quick links">
+      <a class="pill primary" href="#creative">🌱 Start exploring</a>
+      <a class="pill" href="https://bencraft-io.github.io/bencraft-garden/">🌿 BenCraft Garden</a>
+      <a class="pill" href="https://bencraft-io.github.io/wishly/">💌 Wishly</a>
+      <a class="pill" href="https://github.com/BenCraft-IO/live-pages">⌥ This repo</a>
+      <a class="pill" href="https://github.com/BenCraft-IO">🐙 GitHub profile</a>
+    </nav>
+    <div class="stats" aria-label="Collection summary">
+      <span class="stat"><b>14</b> projects listed</span>
+      <span class="stat"><b>11</b> live pages</span>
+      <span class="stat"><b>3</b> repos &amp; builds in progress</span>
+      <span class="stat"><b>1</b> curious mind 🥹</span>
+    </div>
+  </header>
+
+  <div class="search" id="searchBox">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+    <input id="search" type="search" placeholder="Search everything… try “rose”, “wishly”, “botany”, “game”"
+           aria-label="Search live pages" autocomplete="off" enterkeyhint="search">
+    <button id="clear" type="button" aria-label="Clear search">✕</button>
+  </div>
+
+  <div class="filters" role="group" aria-label="Filter by category">
+    <button class="chip" type="button" data-filter="all" aria-pressed="true">✨ All</button>
+    <button class="chip" type="button" data-filter="creative" aria-pressed="false">🌿 Creative</button>
+    <button class="chip" type="button" data-filter="greeting" aria-pressed="false">💌 Greetings</button>
+    <button class="chip" type="button" data-filter="portfolio" aria-pressed="false">🎨 Portfolio</button>
+    <button class="chip" type="button" data-filter="study" aria-pressed="false">📚 Study</button>
+    <button class="chip" type="button" data-filter="build" aria-pressed="false">🚀 Games &amp; AI</button>
+  </div>
+  <p class="count" id="count" role="status" aria-live="polite"></p>
+
+  <main>
+    <!-- ================= CREATIVE ================= -->
+    <section id="creative" aria-labelledby="creative-h">
+      <div class="sec-head"><h2 id="creative-h">🌿 BenCraft Garden — creative pieces</h2><span class="rule"></span><span class="n">6 live</span></div>
+      <div class="grid">
+
+        <article class="card" style="--accent:#7dffb0" data-cat="creative" data-search="bencraft garden hub creative coding collection home index">
+          <div class="orb" aria-hidden="true">🌿</div>
+          <h3>BenCraft Garden — the hub</h3>
+          <p>The garden gate itself: one dark, botanical home for every creative piece below,
+             with search, floating spores and petals, and a card for each world.
+             <em>Start here if you want the tour.</em></p>
+          <div class="meta"><span class="status"><i></i>Live</span><br>
+            <b>Tech:</b> HTML · CSS · vanilla JS canvas · GitHub Pages</div>
+          <div class="tags"><span>Hub</span><span>Search</span><span>Botanical</span></div>
+          <div class="actions">
+            <a class="btn live" href="https://bencraft-io.github.io/bencraft-garden/">● LIVE</a>
+            <a class="btn repo" href="https://github.com/BenCraft-IO/bencraft-garden">⌥ Repo</a>
+          </div>
+        </article>
+
+        <article class="card" style="--accent:#7dffb0" data-cat="creative" data-search="bryophyta spore universe moss riccia marchantia funaria sphagnum genus botany orbit zoom">
+          <div class="orb" aria-hidden="true">🌌</div>
+          <h3>Bryophyta Spore Universe</h3>
+          <p>Thousands of glowing spores — <em>Riccia, Marchantia, Funaria, Sphagnum…</em> —
+             orbiting a green heart of light. Release the spores, pinch to zoom,
+             and time slows so you can read every genus name.</p>
+          <div class="meta"><span class="status"><i></i>Live</span><br>
+            <b>Tech:</b> single-file HTML · canvas particles · touch / pinch</div>
+          <div class="tags"><span>Botany</span><span>Particles</span><span>Zoom = slow-mo</span></div>
+          <div class="actions">
+            <a class="btn live" href="https://bencraft-io.github.io/bencraft-garden/bryophyta-spore-universe.html">● LIVE</a>
+            <a class="btn repo" href="https://github.com/BenCraft-IO/bencraft-garden">⌥ Repo</a>
+          </div>
+        </article>
+
+        <article class="card" style="--accent:#ff8fbf" data-cat="creative" data-search="flower of species rose plant butterflies butterfly bangladesh species names bloom petals">
+          <div class="orb" aria-hidden="true">🌸</div>
+          <h3>Flower of Species</h3>
+          <p>A big rose bush blooming from Bangladeshi plant names, Latin and Bangla together —
+             শাপলা, জবা, কৃষ্ণচূড়া — with butterflies flapping around the roses,
+             landing and taking off in sparkle trails.</p>
+          <div class="meta"><span class="status"><i></i>Live</span><br>
+            <b>Tech:</b> single-file HTML · canvas · ~44 species names</div>
+          <div class="tags"><span>Rose plant</span><span>Butterflies 🦋</span><span>Bangla + Latin</span></div>
+          <div class="actions">
+            <a class="btn live" href="https://bencraft-io.github.io/bencraft-garden/flower-of-species.html">● LIVE</a>
+            <a class="btn repo" href="https://github.com/BenCraft-IO/bencraft-garden">⌥ Repo</a>
+          </div>
+        </article>
+
+        <article class="card" style="--accent:#ffd98a" data-cat="creative" data-search="portrait of words photo mosaic love phrases pixel download png picture">
+          <div class="orb" aria-hidden="true">✍️</div>
+          <h3>Portrait of Words</h3>
+          <p>Your photo, auto-pixelated into tiny love phrases — “love you”, “miss you”, “ভালোবাসি” —
+             each coloured by the photo itself. Slide the pixel size, zoom in slow motion,
+             download the mosaic. <em>Photos never leave your device.</em></p>
+          <div class="meta"><span class="status"><i></i>Live</span><br>
+            <b>Tech:</b> single-file HTML · canvas image processing · PNG export</div>
+          <div class="tags"><span>Your photo</span><span>Word mosaic</span><span>Download PNG</span></div>
+          <div class="actions">
+            <a class="btn live" href="https://bencraft-io.github.io/bencraft-garden/portrait-of-words.html">● LIVE</a>
+            <a class="btn repo" href="https://github.com/BenCraft-IO/bencraft-garden">⌥ Repo</a>
+          </div>
+        </article>
+
+        <article class="card" style="--accent:#9fd8ff" data-cat="creative" data-search="i love you snow winter aurora cabin languages snowfall heart">
+          <div class="orb" aria-hidden="true">❄️</div>
+          <h3>I Love You Snow</h3>
+          <p>“I love you” snowing gently in nine languages under aurora ribbons and shooting stars,
+             over pine silhouettes and a tiny cabin with a warm window.
+             Tap for a heart burst; watch the snow pile up.</p>
+          <div class="meta"><span class="status"><i></i>Live</span><br>
+            <b>Tech:</b> single-file HTML · canvas · accumulating snow</div>
+          <div class="tags"><span>9 languages</span><span>Aurora</span><span>Tap = hearts</span></div>
+          <div class="actions">
+            <a class="btn live" href="https://bencraft-io.github.io/bencraft-garden/i-love-you-snow.html">● LIVE</a>
+            <a class="btn repo" href="https://github.com/BenCraft-IO/bencraft-garden">⌥ Repo</a>
+          </div>
+        </article>
+
+        <article class="card" style="--accent:#b79cff" data-cat="creative" data-search="our universe star walk multiverse nasa hubble galaxy constellations sky map solar system milky way journey music planets sprites">
+          <div class="orb" aria-hidden="true">🔭</div>
+          <h3>Our Universe — Star Walk + Multiverse</h3>
+          <p>A Star Walk style sky map on real NASA / ESA / Hubble photography: drag around the
+             constellations with a compass, then zoom out — Earth, solar system, Milky Way,
+             Local Group, observable universe — <em>into the photographic multiverse</em>,
+             with generated space music. Photoreal planet &amp; galaxy sprites, facts only when you tap.</p>
+          <div class="meta"><span class="status"><i></i>Live</span><br>
+            <b>Tech:</b> HTML · canvas · NASA public-domain imagery · WebAudio</div>
+          <div class="tags"><span>NASA imagery</span><span>Constellations</span><span>▶ Journey</span><span>Multiverse</span></div>
+          <div class="actions">
+            <a class="btn live" href="https://bencraft-io.github.io/bencraft-garden/universe-multiverse.html">● LIVE</a>
+            <a class="btn repo" href="https://github.com/BenCraft-IO/bencraft-garden">⌥ Repo</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ================= GREETINGS ================= -->
+    <section id="greetings" aria-labelledby="greetings-h">
+      <div class="sec-head"><h2 id="greetings-h">💌 Greetings — Wishly &amp; wishes</h2><span class="rule"></span><span class="n">2 live</span></div>
+      <div class="grid">
+
+        <article class="card" style="--accent:#ff7ad9" data-cat="greeting" data-search="wishly greeting creator wishes birthday love anniversary eid congratulations card maker music export generator reset privacy">
+          <div class="orb" aria-hidden="true">💌</div>
+          <h3>Wishly — Greeting Creator</h3>
+          <p>Create a personalised greeting webpage for birthdays, love, friendship, anniversaries,
+             Eid and more — 4-step wizard, 6 themes (4 free, 2 premium coming soon), notes, photos,
+             colours, a 15-category random wish generator in English + বাংলা, and its own generated
+             music per category and card. <em>Export one standalone HTML card that works offline anywhere.</em>
+             Privacy mode and a Reset-everything button mean no data has to stay in the browser.</p>
+          <div class="meta"><span class="status"><i></i>Live · V1</span><br>
+            <b>Tech:</b> pure HTML · CSS · vanilla JS · IndexedDB · WebAudio · no backend</div>
+          <div class="tags"><span>6 themes</span><span>Wish generator</span><span>Music</span><span>Export card</span></div>
+          <div class="actions">
+            <a class="btn live" href="https://bencraft-io.github.io/wishly/">● LIVE</a>
+            <a class="btn repo" href="https://github.com/BenCraft-IO/wishly">⌥ Repo</a>
+          </div>
+        </article>
+
+        <article class="card" style="--accent:#ffb7d5" data-cat="greeting" data-search="a little world of wishes envelope letter notes surprise gallery greeting love">
+          <div class="orb" aria-hidden="true">💗</div>
+          <h3>A Little World of Wishes</h3>
+          <p>A dreamy digital greeting-card world: an animated envelope with a beating heart opens into
+             “A Little World Made Just for You” — wish cards, handwritten notes that open like letters,
+             a hidden surprise, a polaroid gallery, gentle generated music (never autoplay),
+             and a final glowing-heart letter. <em>Every word editable from one content file.</em></p>
+          <div class="meta"><span class="status"><i></i>Live</span><br>
+            <b>Tech:</b> HTML · CSS · vanilla JS · canvas hearts &amp; sparkles · WebAudio</div>
+          <div class="tags"><span>Envelope</span><span>Handwritten notes</span><span>Final letter</span></div>
+          <div class="actions">
+            <a class="btn live" href="https://bencraft-io.github.io/wishly/wishes/">● LIVE</a>
+            <a class="btn repo" href="https://github.com/BenCraft-IO/wishly">⌥ Repo</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ================= PORTFOLIO ================= -->
+    <section id="portfolio" aria-labelledby="portfolio-h">
+      <div class="sec-head"><h2 id="portfolio-h">🎨 Portfolios &amp; client work</h2><span class="rule"></span><span class="n">2 live</span></div>
+      <div class="grid">
+
+        <article class="card" style="--accent:#7dffb0" data-cat="portfolio" data-search="portfolio benjir alahi ben personal website projects skills">
+          <div class="orb" aria-hidden="true">🌱</div>
+          <h3>Portfolio — Benjir Alahi</h3>
+          <p>Ben's personal portfolio: BSc Botany student, Python / AI / web developer and builder of
+             everything on this page. The front door to who he is and what he's making —
+             <em>a full-stack v2 is planned for later.</em></p>
+          <div class="meta"><span class="status"><i></i>Live</span><br>
+            <b>Tech:</b> static HTML · CSS · JS · GitHub Pages</div>
+          <div class="tags"><span>Personal site</span><span>Projects</span></div>
+          <div class="actions">
+            <a class="btn live" href="https://bencraft-io.github.io/portfolio/">● LIVE</a>
+            <a class="btn repo" href="https://github.com/BenCraft-IO/portfolio">⌥ Repo</a>
+          </div>
+        </article>
+
+        <article class="card" style="--accent:#ffd98a" data-cat="portfolio" data-search="client-web01 creative developer portfolio touch glow effect website">
+          <div class="orb" aria-hidden="true">✨</div>
+          <h3>client-web01 — Creative Portfolio</h3>
+          <p>An original creative-developer portfolio site with a touch-reactive glow effect that
+             follows your finger across the page — built as client-style web work,
+             inspired by award-winning portfolios but written from scratch.</p>
+          <div class="meta"><span class="status"><i></i>Live</span><br>
+            <b>Tech:</b> HTML · CSS · JS · touch glow canvas</div>
+          <div class="tags"><span>Client work</span><span>Touch effect</span></div>
+          <div class="actions">
+            <a class="btn live" href="https://bencraft-io.github.io/client-web01/">● LIVE</a>
+            <a class="btn repo" href="https://github.com/BenCraft-IO/client-web01">⌥ Repo</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ================= STUDY ================= -->
+    <section id="study" aria-labelledby="study-h">
+      <div class="sec-head"><h2 id="study-h">📚 Study — Botany</h2><span class="rule"></span><span class="n">1 repo</span></div>
+      <div class="grid">
+
+        <article class="card" style="--accent:#7dffb0" data-cat="study" data-search="botany 2nd year 24-25 study questions pdf national university bangladesh bryophyta taxonomy gymnosperm exam">
+          <div class="orb" aria-hidden="true">🌿</div>
+          <h3>Botany 2nd Year (24–25) — Study System</h3>
+          <p>The exam-recovery study system, shared openly for classmates: chapter-wise question PDFs
+             (10 questions, 10 marks each, full model answers) built from the National University of
+             Bangladesh syllabus and teacher chapter PDFs — Bryophyta, Taxonomy, Gymnosperm and more,
+             in course-serial order. <em>Teachers' scanned chapters are never uploaded; only Ben's own
+             question packs are.</em></p>
+          <div class="meta"><span class="status"><i></i>Active repo</span><br>
+            <b>Tech:</b> Markdown · PDF question packs · GitHub</div>
+          <div class="tags"><span>NU Bangladesh</span><span>Question PDFs</span><span>For classmates</span></div>
+          <div class="actions">
+            <a class="btn live" href="https://github.com/BenCraft-IO/botany-2nd-year-24-25">● Open</a>
+            <a class="btn repo" href="https://github.com/BenCraft-IO/botany-2nd-year-24-25">⌥ Repo</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ================= GAMES & AI ================= -->
+    <section id="builds" aria-labelledby="builds-h">
+      <div class="sec-head"><h2 id="builds-h">🚀 Games &amp; AI — in the workshop</h2><span class="rule"></span><span class="n">2 building</span></div>
+      <div class="grid">
+
+        <article class="card" style="--accent:#9fd8ff" data-cat="build" data-search="galaxy striker godot space shooter android game ships bosses levels">
+          <div class="orb" aria-hidden="true">🚀</div>
+          <h3>Galaxy Striker</h3>
+          <p>A 2D space shooter for Android built in Godot 4: a named fleet
+             (AURORA MAHI V3, JUI V26, ABIRA V2, IFTI G07, ZENITH, CELESTIA, NOVA, VEGA, LYRA, ASTRA, SOLIS),
+             100 campaign levels, 7 enemy types, 7 bosses, 12 power-ups, achievements and rewarded ads —
+             aimed at Google Play and itch.io. <em>v7 is the latest APK; newer fixes live in source.</em></p>
+          <div class="meta"><span class="status"><i></i>In development</span><br>
+            <b>Tech:</b> Godot 4 · GDScript · Android</div>
+          <div class="tags"><span>Godot 4</span><span>100 levels</span><span>Android</span></div>
+          <div class="actions">
+            <a class="btn live" href="https://github.com/BenCraft-IO/galaxy-striker">● Open</a>
+            <a class="btn repo" href="https://github.com/BenCraft-IO/galaxy-striker">⌥ Repo</a>
+          </div>
+        </article>
+
+        <article class="card" style="--accent:#b79cff" data-cat="build" data-search="ruhi-ai jarvis local ai companion python memory workers voice vision">
+          <div class="orb" aria-hidden="true">🥹</div>
+          <h3>RUHI-AI</h3>
+          <p>A Jarvis-like, local-first AI companion in human-readable Python Ben can own:
+             one identity and memory, dynamic internal workers (ADR-001), permission-gated tools,
+             a values layer, computer intelligence, and voice/vision interfaces.
+             <em>Stage 1 is on GitHub; Stages 2–5 are built and tested in staging, awaiting Ben's
+             verification on his Linux computer.</em></p>
+          <div class="meta"><span class="status"><i></i>Building · Stages 1–5</span><br>
+            <b>Tech:</b> Python 3.10+ · local models · 459 tests</div>
+          <div class="tags"><span>Local-first</span><span>One identity</span><span>459 tests</span></div>
+          <div class="actions">
+            <a class="btn live" href="https://github.com/BenCraft-IO/RUHI-AI">● Open</a>
+            <a class="btn repo" href="https://github.com/BenCraft-IO/RUHI-AI">⌥ Repo</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ================= PROFILE ================= -->
+    <section id="profile" aria-labelledby="profile-h">
+      <div class="sec-head"><h2 id="profile-h">🐙 The maker</h2><span class="rule"></span><span class="n">Profile</span></div>
+      <div class="grid">
+
+        <article class="card" style="--accent:#eef2ff" data-cat="portfolio" data-search="github profile bencraft-io all repositories code benjir alahi">
+          <div class="orb" aria-hidden="true">🐙</div>
+          <h3>GitHub — @BenCraft-IO</h3>
+          <p>Everything else: experiments, tools, study systems and works in progress,
+             all in one place. If it's not on this page yet, it's probably growing there.</p>
+          <div class="meta"><span class="status"><i></i>Live</span><br>
+            <b>Tech:</b> GitHub · pinned projects</div>
+          <div class="tags"><span>All repos</span><span>Pinned work</span></div>
+          <div class="actions">
+            <a class="btn live" href="https://github.com/BenCraft-IO">● Profile</a>
+            <a class="btn repo" href="https://github.com/BenCraft-IO/live-pages">⌥ This repo</a>
+          </div>
+        </article>
+
+      </div>
+      <p class="empty hidden" id="empty"><span class="big">🌌</span>
+        Nothing matches that yet — the universe is still expanding.<br>
+        Try “rose”, “wishly”, “botany” or “game”.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p class="limitless">LIMITLESS</p>
+    <p>Original work by <a href="https://github.com/BenCraft-IO">BenCraft-IO</a> ·
+       Garden: <a href="https://bencraft-io.github.io/bencraft-garden/">bencraft-garden</a> ·
+       Wishly: <a href="https://bencraft-io.github.io/wishly/">wishly</a><br>
+       Universe imagery: NASA / ESA / Hubble (public domain).<br>
+       Two curious minds, endless possibilities. 🥹✨</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* ---------- Starfield + drifting spores canvas ---------- */
+  var canvas = document.getElementById("bg"), ctx = canvas.getContext("2d");
+  var W = 0, H = 0, stars = [], raf = null, running = false;
+  var COLORS = ["159,216,255","183,156,255","255,143,191","125,255,176","255,217,138"];
+
+  function resize(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    seed();
+    if (reduced.matches) draw();
+  }
+  function seed(){
+    var n = Math.round(Math.min(150, Math.max(50, W * H / 11000)));
+    stars = [];
+    for (var i = 0; i < n; i++) stars.push({
+      x: Math.random() * W, y: Math.random() * H,
+      r: .6 + Math.random() * 1.9, s: .05 + Math.random() * .3,
+      drift: Math.random() * Math.PI * 2, ds: .002 + Math.random() * .005,
+      c: COLORS[i % COLORS.length], a: .25 + Math.random() * .6,
+      tw: Math.random() * Math.PI * 2
+    });
+  }
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < stars.length; i++){
+      var p = stars[i];
+      if (running){
+        p.y -= p.s; p.drift += p.ds; p.tw += .03;
+        p.x += Math.sin(p.drift) * .3;
+        if (p.y < -6){ p.y = H + 6; p.x = Math.random() * W; }
+        if (p.x < -6) p.x = W + 6; else if (p.x > W + 6) p.x = -6;
+      }
+      var tw = .65 + .35 * Math.sin(p.tw);
+      var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
+      g.addColorStop(0, "rgba(" + p.c + "," + (p.a * tw) + ")");
+      g.addColorStop(1, "rgba(" + p.c + ",0)");
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255," + Math.min(1, p.a * tw + .2) + ")";
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r * .7, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  function loop(){ if (!running) return; draw(); raf = requestAnimationFrame(loop); }
+  function start(){
+    if (reduced.matches){ running = false; draw(); return; }
+    if (running) return;
+    running = true; raf = requestAnimationFrame(loop);
+  }
+  function stop(){ running = false; if (raf) cancelAnimationFrame(raf); raf = null; }
+
+  var resizeTimer = null;
+  window.addEventListener("resize", function(){
+    clearTimeout(resizeTimer); resizeTimer = setTimeout(resize, 140);
+  });
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden) stop(); else start();
+  });
+  if (reduced.addEventListener) reduced.addEventListener("change", function(){
+    if (reduced.matches){ stop(); draw(); } else start();
+  });
+  resize(); start();
+
+  /* ---------- Search + category filter ---------- */
+  var input = document.getElementById("search"),
+      box = document.getElementById("searchBox"),
+      clearBtn = document.getElementById("clear"),
+      count = document.getElementById("count"),
+      empty = document.getElementById("empty"),
+      chips = Array.prototype.slice.call(document.querySelectorAll(".chip")),
+      cards = Array.prototype.slice.call(document.querySelectorAll(".card")),
+      sections = Array.prototype.slice.call(document.querySelectorAll("main section")),
+      activeFilter = "all";
+
+  function norm(s){ return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  cards.forEach(function(card){
+    card._hay = norm(card.textContent + " " + (card.getAttribute("data-search") || ""));
+    card._cat = card.getAttribute("data-cat") || "";
+  });
+
+  function filter(){
+    var q = norm(input.value.trim());
+    var words = q ? q.split(/\s+/) : [];
+    var shown = 0;
+    cards.forEach(function(card){
+      var catOk = activeFilter === "all" || card._cat === activeFilter;
+      var textOk = words.every(function(w){ return card._hay.indexOf(w) !== -1; });
+      var match = catOk && textOk;
+      card.classList.toggle("hidden", !match);
+      if (match) shown++;
+    });
+    sections.forEach(function(sec){
+      var any = sec.querySelector(".card:not(.hidden)");
+      sec.classList.toggle("hidden", !any);
+    });
+    empty.classList.toggle("hidden", shown !== 0);
+    box.classList.toggle("has-text", input.value.length > 0);
+    count.textContent = (q || activeFilter !== "all")
+      ? (shown === 0 ? "No matches — the universe is quiet 🌌"
+                     : shown + (shown === 1 ? " page" : " pages") + " shining ✨")
+      : "";
+  }
+  input.addEventListener("input", filter);
+  clearBtn.addEventListener("click", function(){ input.value = ""; filter(); input.focus(); });
+  input.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && input.value){ input.value = ""; filter(); }
+  });
+  chips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      activeFilter = chip.getAttribute("data-filter");
+      chips.forEach(function(c){ c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+      filter();
+    });
+  });
+})();
+</script>
+</body>
+</html>
